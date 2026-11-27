@@ -73,3 +73,7 @@ Both load **last**, so they override whatever the tracked config set.
 - Edit files **here**, not in `~/.config`
 - Re-run `./install` after pulling; it unstows before stowing, so it is safe to
   repeat
+
+## License
+
+MIT
