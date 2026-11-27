@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+
+# Maskinspecifikt (fontstorlek med mera), skapas av install från .example.
+ghostty/.config/ghostty/config.local
+
+# Länkar in i github.com/eehnsio/drivis, läggs av install.
+ghostty/.config/ghostty/themes/drivis
+lsd/.config/lsd/colors.yaml

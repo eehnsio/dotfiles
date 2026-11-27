@@ -2,6 +2,9 @@
 
 `ls` replacement, wired to `ls`/`ll`/`la`/`lt` in `.zshrc`.
 
+`colors.yaml` comes from [Drivis](https://github.com/eehnsio/drivis):
+`./install` links it in next to `config.yaml`, and the link is gitignored.
+
 ## Two gotchas
 
 **`colors.yaml` is ignored unless `config.yaml` says so.** It needs

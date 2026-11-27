@@ -3,7 +3,7 @@
 -- Byt i farten med :colorscheme oxocarbon respektive :colorscheme kanagawa-wave.
 -- Det som startar ar det som star i colorscheme.lua.
 
--- Drivis, samma varden som ghostty/.config/ghostty/themes/drivis. nvim kor
+-- Drivis, samma varden som ghostty/drivis i github.com/eehnsio/drivis. nvim kor
 -- truecolor och arver alltsa INTE terminalens palett — andras en farg dar
 -- maste den andras har ocksa.
 local drivis = {

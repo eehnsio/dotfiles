@@ -1,0 +1,63 @@
+#!/usr/bin/env zsh
+
+# Stowar paketen i det här repot till $HOME. Säkert att köra om: varje paket
+# unstowas innan det stowas.
+#
+#   ./install                          allt
+#   STOW_FOLDERS="nvim,zsh" ./install  en delmängd
+#
+# Listan är avsiktligt explicit och inte "allt som är en katalog": .github/
+# ligger också på toppnivån men ska aldrig stowas.
+: ${STOW_FOLDERS:="ghostty,lsd,nvim,zsh"}
+: ${DOTFILES:="$(cd "$(dirname "$0")" && pwd)"}
+: ${DRIVIS:="$(dirname "$DOTFILES")/drivis"}
+
+# Merge-drivrutinen som .gitattributes hänvisar till. Utan den ignorerar git
+# raderna där tyst, och lockfilerna börjar konflikta mellan maskinerna igen.
+# "true" betyder bara: lyckas alltid, behåll vår version.
+if git -C "$DOTFILES" rev-parse --git-dir >/dev/null 2>&1; then
+    git -C "$DOTFILES" config merge.ours.driver true
+fi
+
+# Temat är ett eget repo, github.com/eehnsio/drivis, bredvid det här. Filerna
+# länkas in i paketen (gitignorerade), så att stow tar dem som allt annat och
+# en ändring i drivis syns direkt utan ny install.
+if [[ ! -d $DRIVIS ]]; then
+    echo "klonar drivis → $DRIVIS"
+    git clone https://github.com/eehnsio/drivis.git "$DRIVIS"
+fi
+link_drivis() {
+    local src=$DRIVIS/$1 dst=$DOTFILES/$2
+    [[ -f $src ]] || { echo "drivis saknar $1, hoppar över" >&2; return }
+    mkdir -p "$(dirname "$dst")"
+    ln -sfn "$src" "$dst"
+}
+link_drivis ghostty/drivis   ghostty/.config/ghostty/themes/drivis
+link_drivis lsd/colors.yaml  lsd/.config/lsd/colors.yaml
+
+# Maskinspecifika filer skapas från sina .example innan stow körs. De är
+# gitignorerade men ligger inuti paketen, så stow symlänkar dem som vanligt:
+# innehållet stannar lokalt medan sökvägen är densamma överallt.
+seed_local() {
+    local target=$1 template=$2
+    if [[ ! -f $target ]]; then
+        echo "skapar $target från $(basename $template)"
+        cp $template $target
+    fi
+}
+seed_local "$DOTFILES/ghostty/.config/ghostty/config.local" \
+           "$DOTFILES/ghostty/.config/ghostty/config.local.example"
+
+# Finder strör .DS_Store i paketen på macOS. De är gitignorerade, men stow bryr
+# sig inte om git: den ser en fil som ska länkas, hittar en riktig .DS_Store i
+# målet och avbryter HELA paketet. Eftersom loopen unstowar före den stowar
+# lämnar en sådan abort paketet olänkat: ~/.zshrc försvinner helt enkelt.
+find "$DOTFILES" -name .DS_Store -not -path "*/.git/*" -delete 2>/dev/null
+
+pushd -q $DOTFILES
+for folder in ${(s:,:)STOW_FOLDERS}; do
+    echo "stow $folder"
+    stow -D --target=$HOME --verbose $folder
+    stow --target=$HOME --verbose $folder
+done
+popd -q
