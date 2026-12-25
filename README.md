@@ -22,8 +22,8 @@ itself.
 curl -fsSL https://raw.githubusercontent.com/eehnsio/dotfiles/main/bootstrap.sh | bash
 ```
 
-`bootstrap.sh` deliberately offers no choices: it installs git and GNU Stow,
-clones the repo and hands over. Which packages get linked is up to you:
+`bootstrap.sh` deliberately offers no choices: it installs git and GNU Stow
+(`apt-get` on Linux, Homebrew for Stow on macOS), clones the repo and hands over. Which packages get linked is up to you:
 
 ```bash
 cd ~/Developer/dotfiles
