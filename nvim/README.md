@@ -33,7 +33,7 @@ which is slower and doesn't respect `.gitignore`.
 
 - `<leader>ff` or `<space>ff` - Find files
 - `<leader>sg` or `<space>sg` - Search text in files (grep)
-- `<leader><space>` - Find recent files
+- `<leader><space>` - Find files
 - `<leader>fb` - Find buffers
 
 ### Harpoon (Quick file jumping)
@@ -66,8 +66,7 @@ which is slower and doesn't respect `.gitignore`.
 
 ### Viewing Errors (Trouble.nvim)
 - `<leader>xx` - Toggle diagnostics list
-- `<leader>xd` - Show document diagnostics
-- `<leader>xw` - Show workspace diagnostics
+- `<leader>xX` - Diagnostics for the current buffer
 - `<C-n>` / `<C-p>` - Jump to next/previous diagnostic
 - `<leader>j` / `<leader>k` - Jump to next/previous diagnostic (alternative)
 - `K` - Show hover info (shows full error details)
@@ -76,9 +75,9 @@ which is slower and doesn't respect `.gitignore`.
 ### LSP
 - `gd` - Go to definition
 - `gr` - Go to references
-- `gi` - Go to implementation
+- `gI` - Go to implementation
 - `K` - Show hover documentation
-- `<leader>rn` - Rename symbol
+- `<leader>cr` - Rename symbol
 
 ## Text Objects (mini.ai)
 
@@ -97,7 +96,7 @@ which is slower and doesn't respect `.gitignore`.
 - Works with: `y` (yank), `d` (delete), `c` (change), `v` (visual)
 
 ## Surround (mini.surround)
-- `csa"` - Add quotes around selection (visual) or word (normal)
+- `csa"` - Add quotes around selection (visual); `csaiw"` for a word (normal)
 - `csr"'` - Replace " with '
 - `csd"` - Delete surrounding quotes
 - `csf"` - Find next "
@@ -110,5 +109,5 @@ which is slower and doesn't respect `.gitignore`.
 - `<leader>e` - Toggle file explorer
 - `/` - Search in file
 - `n` / `N` - Next/previous search result
-- `<leader>w` - Save file
-- `<leader>q` - Quit
+- `<C-s>` - Save file
+- `<leader>qq` - Quit
