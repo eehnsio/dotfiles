@@ -47,6 +47,9 @@ bindkey '^[[1;3C' forward-word    # alt+hoger
 bindkey '^[[1;5D' backward-word   # ctrl+vanster
 bindkey '^[[1;5C' forward-word    # ctrl+hoger
 
+# Ctrl+S pausar annars all utskrift tills Ctrl+Q, och ser ut som en frusen terminal.
+unsetopt FLOW_CONTROL
+
 # ── Prompt ──────────────────────────────────────────────────────────────
 # Pure-stil i ren zsh: grön hostname, cyan katalog, lila ❯ som blir röd vid felkod.
 # %m = hostname · %(4~|…/%3~|%~) = full path upp till 3 nivåer, annars …/tre-sista
